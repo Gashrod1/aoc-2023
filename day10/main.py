@@ -24,18 +24,18 @@ def find_start(tab, start):
                 return (i, j)
 
 def find_first_step(start_index, tab):
-    r, c = start_index
+    start_row, start_col = start_index
     candidates = [
-        ((r - 1, c), "Bottom"),
-        ((r + 1, c), "Top"),
-        ((r, c - 1), "Right"),
-        ((r, c + 1), "Left"),
+        ((start_row - 1, start_col), "Bottom"),
+        ((start_row + 1, start_col), "Top"),
+        ((start_row, start_col - 1), "Right"),
+        ((start_row, start_col + 1), "Left"),
     ]
-    for (nr, nc), coming_from in candidates:
-        if 0 <= nr < len(tab) and 0 <= nc < len(tab[0]):
-            sym = tab[nr][nc]
-            if sym in directions and coming_from in directions[sym]:
-                return (nr, nc), coming_from
+    for (neighbor_row, neighbor_col), coming_from in candidates:
+        if 0 <= neighbor_row < len(tab) and 0 <= neighbor_col < len(tab[0]):
+            symbol = tab[neighbor_row][neighbor_col]
+            if symbol in directions and coming_from in directions[symbol]:
+                return (neighbor_row, neighbor_col), coming_from
     raise ValueError("No valid first step from S")
 
 def find_next_index(current_index, coming_from, symbol):

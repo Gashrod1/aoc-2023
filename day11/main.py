@@ -6,9 +6,6 @@ input_file = os.path.join(script_dir, "input")
 with open(input_file, "r") as f:
     string = f.read().strip()
 
-for i, line in enumerate(string):
-    print(f"{i}: {repr(line)}")
-
 def parse_file(string):
     lines = string.splitlines()
     final_tab = []
@@ -20,16 +17,24 @@ def parse_file(string):
     return final_tab
 
 def expand(tab):
-    empty_rows = [i for i in range(len(tab)) if "#" not in tab[i]]
-    empty_cols = [j for j in range(len(tab[0])) if "#" not in [tab[i][j] for i in range(len(tab))]]
+    empty_rows = []
+    for i in range(len(tab)):
+        if "#" not in tab[i]:
+            empty_rows.append(i)
+
+    empty_cols = []
+    for j in range(len(tab[0])):
+        col = [tab[i][j] for i in range(len(tab))]
+        if "#" not in col:
+            empty_cols.append(j)
     
     for i in reversed(empty_rows):
         new_row = ['.'] * len(tab[0])
-        tab[i:i] = [new_row[:] for _ in range(1_000_000)]
+        tab[i:i] = [new_row]
 
     for j in reversed(empty_cols):
         for row in tab:
-            row[j:j] = ['.'] * 1_000_000
+            row[j:j] = ['.']
     return tab
 
 def get_all_galaxies(tab):
@@ -54,16 +59,11 @@ def find_all_pairs(galaxies):
 
 tab = parse_file(string)
 expansion = expand(tab)
-print(expansion)
 galaxies = get_all_galaxies(expansion)
-print(galaxies)
 galaxie1 = galaxies[1]
 galaxie2 = galaxies[7]
 distance = calculate_shortest_distance(galaxie1, galaxie2)
-print("Distance between galaxy 1 and galaxy 7: ", distance)
 pairs= find_all_pairs(galaxies)
-print("All pairs of galaxies: ", pairs)
-print("Number of galaxy pairs: ", len(pairs))
 
 total = 0 
 

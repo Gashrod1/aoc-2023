@@ -1,0 +1,5 @@
+toutes les colonnes ou lignes vides sont remplacées par 1M de lignes/colonnes vides
+
+il faut "simuler" les lignes/colonnes vides insérer 1M de lignes/colonnes à chaque fois serait trop long
+
+dans le calcul, si je tombe sur une ligne/colonne vide : ajouter 1m de steps
